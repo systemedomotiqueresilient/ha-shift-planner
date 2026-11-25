@@ -1,0 +1,25 @@
+{
+  "domain": "shift_planner",
+  "name": "Shift Planner",
+  "after_dependencies": [
+    "frontend",
+    "http"
+  ],
+  "categories": [
+    "productivity_information.calendars_todos"
+  ],
+  "codeowners": [
+    "@systemedomotiqueresilient"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "calendar",
+    "websocket_api"
+  ],
+  "documentation": "https://github.com/systemedomotiqueresilient/ha-shift-planner",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/systemedomotiqueresilient/ha-shift-planner/issues",
+  "requirements": [],
+  "version": "0.7.0"
+}

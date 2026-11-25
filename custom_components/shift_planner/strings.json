@@ -1,0 +1,350 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Shift Planner",
+        "description": "One planning per person. Events are written into the chosen calendar, which stays the single source of truth.",
+        "data": {
+          "name": "Planning name (e.g. Alex)",
+          "calendar_entity": "Target calendar",
+          "person_entity": "Person (optional)",
+          "holiday_calendar": "Public holidays calendar (optional)",
+          "admin_notify_target": "Admin phone"
+        },
+        "data_description": {
+          "person_entity": "Links the planning to a person for presence automations.",
+          "holiday_calendar": "For instance the one from the \"Holiday\" integration. Holidays without a shift count as \"holiday\"; put a work model on one to mark it worked.",
+          "admin_notify_target": "Notify service or entity receiving alerts (write failure, statement not exported). Prefilled from the other SDR integrations. Empty: no alert."
+        }
+      }
+    },
+    "error": {
+      "calendar_not_writable": "This calendar cannot create and delete events (use a Local calendar for instance).",
+      "name_required": "Name is required.",
+      "invalid_kind": "Unknown type.",
+      "invalid_pause_mode": "Unknown break mode.",
+      "invalid_time": "Invalid time.",
+      "time_required": "Time required for a work shift.",
+      "pause_too_long": "The break must be shorter than the shift.",
+      "pause_outside_shift": "The break must be between the start and the end of the shift.",
+      "invalid_day_type": "Unknown day type.",
+      "invalid_target": "Choose a notify service or entity (notify.xxx)."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Planning",
+        "menu_options": {
+          "add_model": "Add a shift model",
+          "edit_select": "Edit a model",
+          "delete_model": "Delete models",
+          "settings": "Calendar, person and admin phone",
+          "notifications": "Reminders and notifications"
+        }
+      },
+      "settings": {
+        "title": "Calendar, person and admin phone",
+        "data": {
+          "calendar_entity": "Target calendar",
+          "person_entity": "Person (optional)",
+          "holiday_calendar": "Public holidays calendar (optional)",
+          "admin_notify_target": "Admin phone"
+        },
+        "data_description": {
+          "holiday_calendar": "For instance the one from the \"Holiday\" integration. Holidays without a shift count as \"holiday\"; put a work model on one to mark it worked.",
+          "admin_notify_target": "Notify service or entity receiving alerts (write failure, statement not exported). Prefilled from the other SDR integrations. Empty: no alert."
+        }
+      },
+      "edit_select": {
+        "title": "Edit a model",
+        "data": {
+          "model_id": "Model"
+        }
+      },
+      "delete_model": {
+        "title": "Delete models",
+        "description": "Days already filled with these models stay in the calendar.",
+        "data": {
+          "model_id": "Models"
+        }
+      },
+      "model": {
+        "title": "Shift model",
+        "description": "A night shift may end the next day (e.g. 21:30 → 07:00). Start and end are ignored for an all-day model.",
+        "data": {
+          "name": "Name",
+          "abbr": "Abbreviation (shown in the grid)",
+          "color": "Colour",
+          "kind": "Type",
+          "start": "Start",
+          "end": "End",
+          "pause_mode": "Break",
+          "day_type": "Day type (for an all-day model)"
+        },
+        "data_description": {
+          "pause_mode": "\"Duration only\" or \"Fixed hours\": the break length or hours are entered on the next screen, after \"Next\". \"Fixed hours\" splits the shift in two, so Home Assistant knows the person is away from work during the break.",
+          "day_type": "Exposed by the \"Day type\" sensor: a daily automation can be skipped on leave days, and another one run only on those days."
+        }
+      },
+      "pause": {
+        "title": "Break of \"{model}\"",
+        "data": {
+          "pause_minutes": "Break length",
+          "pause_start": "Break start",
+          "pause_end": "Break end"
+        }
+      },
+      "notifications": {
+        "title": "Reminders",
+        "description": "Reminders sent to the planning's person, every day at the chosen time. Failure alerts (calendar write, statement export) go to the admin phone.",
+        "data": {
+          "notify_target": "Reminder recipient",
+          "reminder_time": "Reminder time",
+          "tomorrow_mode": "Evening-before reminder",
+          "leave_models": "Models that trigger the countdown",
+          "leave_days": "Reminder days before leave"
+        },
+        "data_description": {
+          "notify_target": "Notify service or entity (e.g. notify.mobile_app_my_phone). Empty: the admin phone.",
+          "leave_models": "Empty: all all-day models of type Leave (paid leave, RTT…).",
+          "leave_days": "Days before, comma separated (1 to 14). E.g. 7,5,3,1; empty: no countdown."
+        }
+      }
+    },
+    "error": {
+      "calendar_not_writable": "This calendar cannot create and delete events (use a Local calendar for instance).",
+      "name_required": "Name is required.",
+      "invalid_kind": "Unknown type.",
+      "invalid_pause_mode": "Unknown break mode.",
+      "invalid_time": "Invalid time.",
+      "time_required": "Time required for a work shift.",
+      "pause_too_long": "The break must be shorter than the shift.",
+      "pause_outside_shift": "The break must be between the start and the end of the shift.",
+      "invalid_day_type": "Unknown day type.",
+      "invalid_leave_days": "Enter numbers from 1 to 14 separated by commas (e.g. 7,5,3,1).",
+      "invalid_target": "Choose a notify service or entity (notify.xxx)."
+    }
+  },
+  "selector": {
+    "kind": {
+      "options": {
+        "work": "Work shift (hours)",
+        "day": "All day (rest, leave, sick…)"
+      }
+    },
+    "pause_mode": {
+      "options": {
+        "none": "None",
+        "duration": "Duration only (e.g. 1h30)",
+        "fixed": "Fixed hours (e.g. 12:00 → 13:30)"
+      }
+    },
+    "day_type": {
+      "options": {
+        "rest": "Rest",
+        "leave": "Leave (paid leave, RTT, time off)",
+        "sick": "Sick leave",
+        "holiday": "Public holiday",
+        "other": "Other absence"
+      }
+    },
+    "tomorrow_mode": {
+      "options": {
+        "changes": "If tomorrow's hours differ from today (or work resumes)",
+        "always": "Every evening before a worked day",
+        "never": "Never"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "at_work": {
+        "name": "At work"
+      }
+    },
+    "sensor": {
+      "today_shift": {
+        "name": "Today's shift"
+      },
+      "tomorrow_shift": {
+        "name": "Tomorrow's shift"
+      },
+      "next_start": {
+        "name": "Next shift start"
+      },
+      "today_day_type": {
+        "name": "Day type",
+        "state": {
+          "work": "Work",
+          "rest": "Rest",
+          "leave": "Leave",
+          "sick": "Sick",
+          "holiday": "Holiday",
+          "other": "Other absence",
+          "none": "Nothing planned"
+        }
+      },
+      "tomorrow_day_type": {
+        "name": "Tomorrow's day type",
+        "state": {
+          "work": "Work",
+          "rest": "Rest",
+          "leave": "Leave",
+          "sick": "Sick",
+          "holiday": "Holiday",
+          "other": "Other absence",
+          "none": "Nothing planned"
+        }
+      },
+      "admin_notify_target": {
+        "name": "Admin phone"
+      }
+    }
+  },
+  "exceptions": {
+    "calendar_not_found": {
+      "message": "Calendar {entity_id} not found."
+    },
+    "entry_not_loaded": {
+      "message": "Planning {entry_id} not found or not loaded."
+    },
+    "unknown_model": {
+      "message": "Unknown model \"{model}\"."
+    },
+    "bad_range": {
+      "message": "End date is before start date."
+    },
+    "range_too_long": {
+      "message": "Range too long (400 days maximum)."
+    },
+    "no_days": {
+      "message": "No date given."
+    },
+    "empty_pattern": {
+      "message": "The cycle is empty."
+    },
+    "folder_not_allowed": {
+      "message": "Folder {folder} is not allowed: add it to allowlist_external_dirs (or use a folder under /media)."
+    },
+    "export_failed": {
+      "message": "Export failed: {error}"
+    }
+  },
+  "services": {
+    "apply_model": {
+      "name": "Apply a model",
+      "description": "Fills days with a shift model (replaces what was there).",
+      "fields": {
+        "config_entry_id": {
+          "name": "Planning",
+          "description": "The planning to fill."
+        },
+        "model": {
+          "name": "Model",
+          "description": "Name, abbreviation or id of the model."
+        },
+        "dates": {
+          "name": "Dates",
+          "description": "List of dates (YYYY-MM-DD)."
+        },
+        "start_date": {
+          "name": "From",
+          "description": "First day of a range."
+        },
+        "end_date": {
+          "name": "To",
+          "description": "Last day of a range."
+        }
+      }
+    },
+    "clear_days": {
+      "name": "Clear days",
+      "description": "Removes the planning's shifts on these days (other calendar events are left alone).",
+      "fields": {
+        "config_entry_id": {
+          "name": "Planning",
+          "description": "The planning to change."
+        },
+        "dates": {
+          "name": "Dates",
+          "description": "List of dates (YYYY-MM-DD)."
+        },
+        "start_date": {
+          "name": "From",
+          "description": "First day of a range."
+        },
+        "end_date": {
+          "name": "To",
+          "description": "Last day of a range."
+        }
+      }
+    },
+    "apply_cycle": {
+      "name": "Apply a cycle",
+      "description": "Repeats a sequence of models from the start date. \"-\" leaves the day empty.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Planning",
+          "description": "The planning to fill."
+        },
+        "pattern": {
+          "name": "Cycle",
+          "description": "List of models, one per day."
+        },
+        "start_date": {
+          "name": "From",
+          "description": "First day of the cycle."
+        },
+        "end_date": {
+          "name": "To",
+          "description": "Last day filled."
+        },
+        "align_monday": {
+          "name": "Start the cycle on a Monday",
+          "description": "The first element falls on the Monday of the start week, so a Monday → Sunday cycle keeps its weekdays even if the period starts another day."
+        },
+        "anchor_date": {
+          "name": "Date of the first element",
+          "description": "Date receiving the first element of the cycle (overrides \"start on a Monday\"). Default: the start date."
+        }
+      }
+    },
+    "export_month": {
+      "name": "Export the monthly statement",
+      "description": "Creates the hours statement (PDF, optional CSV) of a month. Default: previous month, in /media/shift_planner.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Planning",
+          "description": "The planning to export."
+        },
+        "year": {
+          "name": "Year",
+          "description": "Default: the previous month's year."
+        },
+        "month": {
+          "name": "Month",
+          "description": "Default: the previous month."
+        },
+        "folder": {
+          "name": "Folder",
+          "description": "Allowed folder (e.g. /media/shift_planner, a network share mounted in /share or /media)."
+        },
+        "formats": {
+          "name": "Formats",
+          "description": "pdf and/or csv."
+        }
+      }
+    },
+    "send_reminders": {
+      "name": "Send reminders now",
+      "description": "Sends today's reminders right away (evening before, countdown), ignoring those already sent. Handy for testing.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Planning",
+          "description": "Planning"
+        }
+      }
+    }
+  }
+}

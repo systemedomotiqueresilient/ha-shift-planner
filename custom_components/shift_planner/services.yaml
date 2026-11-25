@@ -1,0 +1,105 @@
+apply_model:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: shift_planner
+    model:
+      required: true
+      example: "Journée"
+      selector:
+        text:
+    dates:
+      example: ["2026-12-01", "2026-12-02"]
+      selector:
+        object:
+    start_date:
+      selector:
+        date:
+    end_date:
+      selector:
+        date:
+clear_days:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: shift_planner
+    dates:
+      selector:
+        object:
+    start_date:
+      selector:
+        date:
+    end_date:
+      selector:
+        date:
+apply_cycle:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: shift_planner
+    pattern:
+      required: true
+      example: ["Matin", "Matin", "Soir", "Soir", "-", "-"]
+      selector:
+        object:
+    start_date:
+      required: true
+      selector:
+        date:
+    end_date:
+      required: true
+      selector:
+        date:
+    align_monday:
+      default: false
+      selector:
+        boolean:
+    anchor_date:
+      selector:
+        date:
+export_month:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: shift_planner
+    year:
+      example: 2026
+      selector:
+        number:
+          min: 2000
+          max: 2100
+          mode: box
+    month:
+      example: 11
+      selector:
+        number:
+          min: 1
+          max: 12
+          mode: box
+    folder:
+      example: /media/shift_planner
+      selector:
+        text:
+    formats:
+      default: [pdf]
+      selector:
+        select:
+          multiple: true
+          options:
+            - pdf
+            - csv
+send_reminders:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: shift_planner

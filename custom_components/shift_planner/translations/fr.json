@@ -1,0 +1,350 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Shift Planner",
+        "description": "Un planning par personne. Les événements sont écrits dans le calendrier choisi, qui reste la seule source de vérité.",
+        "data": {
+          "name": "Nom du planning (ex. Alex)",
+          "calendar_entity": "Calendrier cible",
+          "person_entity": "Personne (facultatif)",
+          "holiday_calendar": "Calendrier des jours fériés (facultatif)",
+          "admin_notify_target": "Téléphone admin"
+        },
+        "data_description": {
+          "person_entity": "Sert à relier le planning à une personne pour les automatisations de présence.",
+          "holiday_calendar": "Par exemple celui de l'intégration « Jours fériés ». Les fériés sans poste sont comptés comme « férié » ; posez un modèle de travail dessus pour les déclarer travaillés.",
+          "admin_notify_target": "Service ou entité notify qui reçoit les alertes (échec d'écriture, relevé non exporté). Prérempli avec celui des autres intégrations SDR. Vide : aucune alerte."
+        }
+      }
+    },
+    "error": {
+      "calendar_not_writable": "Ce calendrier ne permet pas de créer et supprimer des événements (utilisez par exemple un Calendrier local).",
+      "name_required": "Le nom est obligatoire.",
+      "invalid_kind": "Type inconnu.",
+      "invalid_pause_mode": "Mode de pause inconnu.",
+      "invalid_time": "Heure invalide.",
+      "time_required": "Heure obligatoire pour un poste de travail.",
+      "pause_too_long": "La pause doit être plus courte que le poste.",
+      "pause_outside_shift": "La pause doit être comprise entre le début et la fin du poste.",
+      "invalid_day_type": "Type de journée inconnu.",
+      "invalid_target": "Choisissez un service ou une entité notify (notify.xxx)."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Planning",
+        "menu_options": {
+          "add_model": "Ajouter un modèle d'horaire",
+          "edit_select": "Modifier un modèle",
+          "delete_model": "Supprimer des modèles",
+          "settings": "Calendrier, personne et téléphone admin",
+          "notifications": "Rappels et notifications"
+        }
+      },
+      "settings": {
+        "title": "Calendrier, personne et téléphone admin",
+        "data": {
+          "calendar_entity": "Calendrier cible",
+          "person_entity": "Personne (facultatif)",
+          "holiday_calendar": "Calendrier des jours fériés (facultatif)",
+          "admin_notify_target": "Téléphone admin"
+        },
+        "data_description": {
+          "holiday_calendar": "Par exemple celui de l'intégration « Jours fériés ». Les fériés sans poste sont comptés comme « férié » ; posez un modèle de travail dessus pour les déclarer travaillés.",
+          "admin_notify_target": "Service ou entité notify qui reçoit les alertes (échec d'écriture, relevé non exporté). Prérempli avec celui des autres intégrations SDR. Vide : aucune alerte."
+        }
+      },
+      "edit_select": {
+        "title": "Modifier un modèle",
+        "data": {
+          "model_id": "Modèle"
+        }
+      },
+      "delete_model": {
+        "title": "Supprimer des modèles",
+        "description": "Les jours déjà remplis avec ces modèles restent dans le calendrier.",
+        "data": {
+          "model_id": "Modèles"
+        }
+      },
+      "model": {
+        "title": "Modèle d'horaire",
+        "description": "Un poste de nuit peut finir le lendemain (ex. 21:30 → 07:00). Début et fin sont ignorés pour un jour entier.",
+        "data": {
+          "name": "Nom",
+          "abbr": "Sigle (affiché dans le calendrier)",
+          "color": "Couleur",
+          "kind": "Type",
+          "start": "Début",
+          "end": "Fin",
+          "pause_mode": "Pause",
+          "day_type": "Type de journée (pour un jour entier)"
+        },
+        "data_description": {
+          "pause_mode": "« Durée seulement » ou « Plage horaire » : la durée ou les heures de la pause se saisissent à l'écran suivant, après « Suivant ». « Plage horaire » découpe le poste en deux : Home Assistant sait alors que la personne est absente du travail pendant la pause.",
+          "day_type": "Exposé par le capteur « Type de journée » : une automatisation peut ne pas se lancer un jour de congé, une autre ne se lancer que ces jours-là."
+        }
+      },
+      "pause": {
+        "title": "Pause de « {model} »",
+        "data": {
+          "pause_minutes": "Durée de la pause",
+          "pause_start": "Début de la pause",
+          "pause_end": "Fin de la pause"
+        }
+      },
+      "notifications": {
+        "title": "Rappels",
+        "description": "Rappels envoyés à la personne du planning, chaque jour à l'heure choisie. Les alertes en cas d'échec (écriture dans le calendrier, relevé) partent au téléphone admin.",
+        "data": {
+          "notify_target": "Destinataire des rappels",
+          "reminder_time": "Heure des rappels",
+          "tomorrow_mode": "Rappel de la veille",
+          "leave_models": "Modèles qui déclenchent le compte à rebours",
+          "leave_days": "Jours de rappel avant un congé"
+        },
+        "data_description": {
+          "notify_target": "Service ou entité notify (ex. notify.mobile_app_mon_telephone). Vide : le téléphone admin.",
+          "leave_models": "Vide : tous les modèles « journée entière » de type Congé (CA, RTT…).",
+          "leave_days": "Nombre de jours avant, séparés par des virgules (1 à 14). Ex. 7,5,3,1 ; vide : pas de compte à rebours."
+        }
+      }
+    },
+    "error": {
+      "calendar_not_writable": "Ce calendrier ne permet pas de créer et supprimer des événements (utilisez par exemple un Calendrier local).",
+      "name_required": "Le nom est obligatoire.",
+      "invalid_kind": "Type inconnu.",
+      "invalid_pause_mode": "Mode de pause inconnu.",
+      "invalid_time": "Heure invalide.",
+      "time_required": "Heure obligatoire pour un poste de travail.",
+      "pause_too_long": "La pause doit être plus courte que le poste.",
+      "pause_outside_shift": "La pause doit être comprise entre le début et la fin du poste.",
+      "invalid_day_type": "Type de journée inconnu.",
+      "invalid_leave_days": "Saisissez des nombres de 1 à 14 séparés par des virgules (ex. 7,5,3,1).",
+      "invalid_target": "Choisissez un service ou une entité notify (notify.xxx)."
+    }
+  },
+  "selector": {
+    "kind": {
+      "options": {
+        "work": "Poste de travail (horaires)",
+        "day": "Journée entière (repos, congé, maladie…)"
+      }
+    },
+    "pause_mode": {
+      "options": {
+        "none": "Aucune",
+        "duration": "Durée seulement (ex. 1h30)",
+        "fixed": "Plage horaire (ex. 12:00 → 13:30)"
+      }
+    },
+    "day_type": {
+      "options": {
+        "rest": "Repos",
+        "leave": "Congé (CA, RTT, récupération)",
+        "sick": "Arrêt maladie",
+        "holiday": "Jour férié",
+        "other": "Autre absence"
+      }
+    },
+    "tomorrow_mode": {
+      "options": {
+        "changes": "Si les horaires de demain diffèrent d'aujourd'hui (ou à la reprise)",
+        "always": "Chaque veille de jour travaillé",
+        "never": "Jamais"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "at_work": {
+        "name": "Au travail"
+      }
+    },
+    "sensor": {
+      "today_shift": {
+        "name": "Poste du jour"
+      },
+      "tomorrow_shift": {
+        "name": "Poste de demain"
+      },
+      "next_start": {
+        "name": "Prochaine prise de poste"
+      },
+      "today_day_type": {
+        "name": "Type de journée",
+        "state": {
+          "work": "Travail",
+          "rest": "Repos",
+          "leave": "Congé",
+          "sick": "Maladie",
+          "holiday": "Férié",
+          "other": "Autre absence",
+          "none": "Rien de prévu"
+        }
+      },
+      "tomorrow_day_type": {
+        "name": "Type de journée demain",
+        "state": {
+          "work": "Travail",
+          "rest": "Repos",
+          "leave": "Congé",
+          "sick": "Maladie",
+          "holiday": "Férié",
+          "other": "Autre absence",
+          "none": "Rien de prévu"
+        }
+      },
+      "admin_notify_target": {
+        "name": "Téléphone admin"
+      }
+    }
+  },
+  "exceptions": {
+    "calendar_not_found": {
+      "message": "Calendrier {entity_id} introuvable."
+    },
+    "entry_not_loaded": {
+      "message": "Planning {entry_id} introuvable ou non chargé."
+    },
+    "unknown_model": {
+      "message": "Modèle « {model} » inconnu."
+    },
+    "bad_range": {
+      "message": "La date de fin est avant la date de début."
+    },
+    "range_too_long": {
+      "message": "Période trop longue (400 jours maximum)."
+    },
+    "no_days": {
+      "message": "Aucune date indiquée."
+    },
+    "empty_pattern": {
+      "message": "Le cycle est vide."
+    },
+    "folder_not_allowed": {
+      "message": "Le dossier {folder} n'est pas autorisé : ajoutez-le à allowlist_external_dirs (ou utilisez un sous-dossier de /media)."
+    },
+    "export_failed": {
+      "message": "Export impossible : {error}"
+    }
+  },
+  "services": {
+    "apply_model": {
+      "name": "Appliquer un modèle",
+      "description": "Remplit des jours avec un modèle d'horaire (remplace ce qui y était).",
+      "fields": {
+        "config_entry_id": {
+          "name": "Planning",
+          "description": "Le planning à remplir."
+        },
+        "model": {
+          "name": "Modèle",
+          "description": "Nom, sigle ou identifiant du modèle."
+        },
+        "dates": {
+          "name": "Dates",
+          "description": "Liste de dates (AAAA-MM-JJ)."
+        },
+        "start_date": {
+          "name": "Du",
+          "description": "Premier jour d'une période."
+        },
+        "end_date": {
+          "name": "Au",
+          "description": "Dernier jour d'une période."
+        }
+      }
+    },
+    "clear_days": {
+      "name": "Vider des jours",
+      "description": "Supprime les postes du planning sur ces jours (les autres événements du calendrier ne sont pas touchés).",
+      "fields": {
+        "config_entry_id": {
+          "name": "Planning",
+          "description": "Le planning à modifier."
+        },
+        "dates": {
+          "name": "Dates",
+          "description": "Liste de dates (AAAA-MM-JJ)."
+        },
+        "start_date": {
+          "name": "Du",
+          "description": "Premier jour d'une période."
+        },
+        "end_date": {
+          "name": "Au",
+          "description": "Dernier jour d'une période."
+        }
+      }
+    },
+    "apply_cycle": {
+      "name": "Appliquer un cycle",
+      "description": "Répète une suite de modèles à partir de la date de début. « - » laisse le jour vide.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Planning",
+          "description": "Le planning à remplir."
+        },
+        "pattern": {
+          "name": "Cycle",
+          "description": "Liste de modèles, un par jour."
+        },
+        "start_date": {
+          "name": "Du",
+          "description": "Premier jour du cycle."
+        },
+        "end_date": {
+          "name": "Au",
+          "description": "Dernier jour rempli."
+        },
+        "align_monday": {
+          "name": "Commencer le cycle un lundi",
+          "description": "Le 1er élément du cycle tombe sur le lundi de la semaine de départ : un cycle lundi → dimanche garde les bons jours, même si la période commence un autre jour."
+        },
+        "anchor_date": {
+          "name": "Date du 1er élément",
+          "description": "Date qui reçoit le 1er élément du cycle (prioritaire sur « commencer un lundi »). Par défaut : la date de début."
+        }
+      }
+    },
+    "export_month": {
+      "name": "Exporter le relevé du mois",
+      "description": "Crée le relevé d'heures (PDF, et CSV en option) d'un mois. Par défaut : le mois précédent, dans /media/shift_planner.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Planning",
+          "description": "Le planning à exporter."
+        },
+        "year": {
+          "name": "Année",
+          "description": "Par défaut : celle du mois précédent."
+        },
+        "month": {
+          "name": "Mois",
+          "description": "Par défaut : le mois précédent."
+        },
+        "folder": {
+          "name": "Dossier",
+          "description": "Dossier autorisé (ex. /media/shift_planner, un partage réseau monté dans /share ou /media)."
+        },
+        "formats": {
+          "name": "Formats",
+          "description": "pdf et/ou csv."
+        }
+      }
+    },
+    "send_reminders": {
+      "name": "Envoyer les rappels maintenant",
+      "description": "Envoie tout de suite les rappels du jour (veille, compte à rebours), sans tenir compte de ceux déjà envoyés. Pratique pour tester.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Planning",
+          "description": "Le planning concerné."
+        }
+      }
+    }
+  }
+}

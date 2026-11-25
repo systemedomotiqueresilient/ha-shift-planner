@@ -1,0 +1,19 @@
+{
+  "services": {
+    "apply_model": {
+      "service": "mdi:calendar-plus"
+    },
+    "clear_days": {
+      "service": "mdi:calendar-remove"
+    },
+    "apply_cycle": {
+      "service": "mdi:calendar-sync"
+    },
+    "export_month": {
+      "service": "mdi:file-pdf-box"
+    },
+    "send_reminders": {
+      "service": "mdi:bell-ring"
+    }
+  }
+}

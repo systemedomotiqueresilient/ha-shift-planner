@@ -1,0 +1,56 @@
+# Roadmap
+
+Pistes à venir, **sans objectif de version** : l'ordre indique la priorité du moment, pas un calendrier.
+
+## Saisie
+- [ ] Sélection de plusieurs jours par glissé sur la carte.
+- [ ] Éditeur visuel de la carte (choix du planning, premier jour de la semaine).
+- [ ] Note libre par jour (rendez-vous, remarque).
+- [ ] Heures supplémentaires par jour.
+- [ ] Demi-journées : deux modèles le même jour (ex. RTT le matin + poste l'après-midi). Pas de besoin immédiat.
+- [ ] Import d'un export Roster-Calendar Pro ou d'un fichier ICS existant (reprise de l'historique).
+
+## Plusieurs personnes : vue commune « Famille » / « Service »
+- [ ] À la création d'un planning, proposer « Créer un calendrier pour ce planning » : un vrai Calendrier local vide, créé par Shift Planner (ou garder un calendrier existant).
+- [ ] Nouveau type d'entrée « Vue commune » : choix des plannings réunis.
+- [ ] Calendrier commun en lecture seule, calculé à la volée depuis les calendriers de chaque personne (rien n'est recopié) : événements « <Personne> · <Poste> », personne et type de journée dans la description. Utilisable par le déclencheur calendrier, `calendar.get_events` et les blueprints.
+- [ ] Capteurs de synthèse : personnes au travail maintenant (nombre + liste), tous les occupants au travail, la même chose pour demain ; pour un service : qui est de poste, qui est en congé cette semaine.
+- [ ] Blueprints livrés avec l'intégration (ex. chauffage selon les présences au travail, annonce des horaires du lendemain).
+- [ ] Rappels sur la vue commune (ex. « demain, personne à la maison avant 18 h »).
+- [ ] Carte « vue d'équipe » : une ligne par personne.
+- [ ] Documentation : la vue commune réunit les horaires de plusieurs personnes (collègues pour un service) ; tout reste local.
+
+## Internationalisation et rosters
+- [ ] Modèles de départ adaptés à la langue et aux usages (ex. Early / Late / Night pour les rosters anglo-saxons).
+- [ ] Cycles prêts à l'emploi (2-2-3, 4 on / 4 off, 8 jours / 6 jours, 5x8…) proposés dans le mode Cycle.
+- [ ] Autres langues que FR/EN.
+
+## Suivi
+- [ ] Plage de nuit configurable (21 h – 6 h par défaut ; certaines conventions : 22 h – 7 h).
+- [ ] Base hebdomadaire configurable (35 h par défaut ; temps partiel, forfaits).
+- [ ] Taux de majoration et contingent d'heures supplémentaires dans le relevé.
+- [ ] Saisie des heures payées du bulletin pour afficher l'écart dans le relevé.
+- [ ] Relevé hebdomadaire (pour les agences qui paient à la semaine).
+- [ ] Totaux hebdomadaires en plus du total mensuel.
+- [ ] Rafraîchissement sur changement d'état du calendrier cible plutôt que toutes les minutes.
+
+## Fiabilité
+- [ ] Essais en conditions réelles de la carte (app compagnon iPhone, navigateur bureau).
+- [ ] Vérification des changements d'heure (mars / octobre) sur un poste de nuit.
+
+## Diffusion
+- [ ] Publication GitHub puis demande d'ajout aux dépôts par défaut de HACS.
+- [ ] Fiche Substack SDR.
+- [ ] Informer le projet HACS **HomeShift** (Gamso/homeshift, modes de journée pilotés par calendrier) : Shift Planner peut lui servir de calendrier source.
+
+## Fait
+- [x] Modèles avec pause en durée ou en plage fixe (0.1.0).
+- [x] Type de journée : repos, congé (CA/RTT), maladie, férié (0.2.0).
+- [x] Jours fériés en surcouche, déclarables travaillés (0.3.0).
+- [x] Mode Cycle dans la carte : motif + période, avec confirmation (0.4.0).
+- [x] Relevé d'heures mensuel PDF/CSV, export dans un dossier, envoi par mail via automatisation (0.5.0).
+- [x] Cycle calé sur le lundi (0.6.0).
+- [x] Rappels de veille et compte à rebours avant congé, alertes administrateur, admin_phone 1.3.0, manifest commun SDR (0.7.0).
+
+## Écarté pour l'instant
+- Synchronisation avec un service tiers (contraire au principe local-first).
