@@ -215,3 +215,7 @@ pip install -r requirements_test.txt
 pytest --cov=custom_components.shift_planner
 ruff check . && ruff format --check .
 ```
+
+## Licence / License
+
+MIT — voir [LICENSE](LICENSE).
