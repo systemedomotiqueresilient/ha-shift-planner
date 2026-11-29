@@ -102,7 +102,9 @@ class ShiftPlannerCoordinator(DataUpdateCoordinator[PlannerState]):
                 self.hass, self.holiday_calendar_id, first_day, last_day
             )
         except HomeAssistantError as err:
-            _LOGGER.warning("Public holidays unavailable (%s): %s", self.holiday_calendar_id, err)
+            # Expected while the holidays calendar is loading or after it was removed:
+            # the planning keeps working without holidays (INFO, Bug Beacon rule).
+            _LOGGER.info("Public holidays unavailable (%s): %s", self.holiday_calendar_id, err)
             return {}
 
     async def _async_update_data(self) -> PlannerState:

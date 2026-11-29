@@ -6,14 +6,14 @@ import re
 from typing import Final
 
 DOMAIN: Final = "shift_planner"
-VERSION: Final = "0.7.0"
+VERSION: Final = "0.7.1"
 
 CONF_CALENDAR: Final = "calendar_entity"
 CONF_PERSON: Final = "person_entity"
 CONF_HOLIDAY_CALENDAR: Final = "holiday_calendar"
 CONF_MODELS: Final = "models"
 
-# Notifications (0.7.0)
+# Notifications (0.7.1)
 CONF_NOTIFY_TARGET: Final = "notify_target"  # reminders for the planning's person
 CONF_REMINDER_TIME: Final = "reminder_time"
 CONF_TOMORROW_MODE: Final = "tomorrow_mode"

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.1 — 2026-11-29
+
+### Modifié / Changed
+- Consignes communes SDR :
+  - `export_month` réservée aux administrateurs (elle écrit des fichiers) ; les automatisations restent autorisées.
+  - Calendrier des fériés indisponible journalisé en INFO (cas attendu au démarrage, consigne Bug Beacon).
+  - `after_dependencies` : `holiday` et `local_calendar`, pour que les calendriers soient prêts avant le planning.
+  - README : installation par le Marketplace (HA 2026.11+) puis par HACS (2026.2 à 2026.10), bouton my.home-assistant.io, préversions.
+
 ## 0.7.0 — 2026-11-25
 
 ### Ajouté / Added

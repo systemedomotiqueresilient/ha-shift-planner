@@ -34,14 +34,31 @@ qui reste la seule source de vérité. Rien ne sort de votre installation.
 ### Installation
 Prérequis : Home Assistant 2026.2 ou plus récent.
 
-1. HACS → Dépôts personnalisés → ajoutez ce dépôt (catégorie *Intégration*), installez, redémarrez.
-2. Créez un calendrier : *Paramètres → Appareils et services → Ajouter → Calendrier local*
+[![Ouvrir dans le Marketplace ou HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=systemedomotiqueresilient&repository=ha-shift-planner&category=integration)
+
+Ce bouton ouvre le dépôt dans le Marketplace (HA 2026.11 et plus) ou dans HACS (versions précédentes).
+
+**Marketplace (Home Assistant 2026.11 et plus)**
+1. *Paramètres → Marketplace* → rechercher « Shift Planner ». Tant qu'elle n'est pas au catalogue :
+   « Ajouter grâce à un lien » (en haut à droite), avec un compte GitHub connecté, puis
+   `https://github.com/systemedomotiqueresilient/ha-shift-planner`.
+2. *Installer* → choisir la version → *Installer*, puis redémarrer si une réparation le demande.
+3. Les mises à jour apparaissent dans *Paramètres → Mises à jour*. Seules les versions stables sont
+   proposées ; pour les préversions, activer l'entité « Pre-release » du dépôt
+   (*Paramètres → Appareils et services → Marketplace*).
+
+**HACS (Home Assistant 2026.2 à 2026.10)**
+1. HACS → ⋮ → *Dépôts personnalisés* → `https://github.com/systemedomotiqueresilient/ha-shift-planner`,
+   catégorie *Intégration* → télécharger → redémarrer.
+
+**Ensuite, dans les deux cas**
+1. Créez un calendrier : *Paramètres → Appareils et services → Ajouter → Calendrier local*
    (un calendrier de test pendant les essais, c'est l'idéal).
-3. Ajoutez *Shift Planner*, donnez un nom (ex. votre prénom), choisissez le calendrier et, si vous
+2. Ajoutez *Shift Planner*, donnez un nom (ex. votre prénom), choisissez le calendrier et, si vous
    voulez recevoir les alertes d'échec, le *téléphone admin* (prérempli s'il est déjà choisi dans une
    autre intégration SDR).
    Deux modèles de départ sont créés (Journée 08:00–17:00 avec pause 12:00–13:30, et Repos).
-4. Gérez les modèles dans **Configurer** sur l'intégration.
+3. Gérez les modèles dans **Configurer** sur l'intégration.
 
 ### Carte
 La carte est chargée automatiquement par l'intégration. Après l'installation et le redémarrage,
@@ -206,8 +223,19 @@ pick one, tap the days. Shifts are written into **a Home Assistant calendar of y
 - Services `apply_model`, `apply_cycle`, `clear_days` (only the planning's own events are touched).
 - Card `custom:shift-planner-card` (auto-loaded): pick a template, tap days, monthly worked hours.
 
-Installation: add this repository to HACS as a custom *Integration*, restart, create a Local calendar,
-then add *Shift Planner* and pick the calendar. Manage templates with **Configure**.
+Installation (Home Assistant 2026.2 or newer):
+
+[![Open in the Marketplace or HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=systemedomotiqueresilient&repository=ha-shift-planner&category=integration)
+
+- **Marketplace (HA 2026.11+)**: *Settings → Marketplace* → search "Shift Planner", or, until it is in
+  the catalog, "Add from link" (top right, with a GitHub account connected) with
+  `https://github.com/systemedomotiqueresilient/ha-shift-planner` → *Install*. Only stable releases are
+  offered; enable the repository's "Pre-release" entity to get pre-releases.
+- **HACS (HA 2026.2 to 2026.10)**: HACS → ⋮ → *Custom repositories* → the same address, category
+  *Integration* → download → restart.
+
+Then create a Local calendar, add *Shift Planner* and pick the calendar. Manage templates with
+**Configure**.
 
 ## Développement / Development
 ```

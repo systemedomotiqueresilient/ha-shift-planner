@@ -3,7 +3,9 @@
   "name": "Shift Planner",
   "after_dependencies": [
     "frontend",
-    "http"
+    "holiday",
+    "http",
+    "local_calendar"
   ],
   "categories": [
     "productivity_information.calendars_todos"
@@ -21,5 +23,5 @@
   "iot_class": "calculated",
   "issue_tracker": "https://github.com/systemedomotiqueresilient/ha-shift-planner/issues",
   "requirements": [],
-  "version": "0.7.0"
+  "version": "0.7.1"
 }

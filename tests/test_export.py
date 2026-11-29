@@ -131,3 +131,18 @@ def test_pdf_writer_pages() -> None:
     out = pdf.output()
     assert b"/Count 2" in out
     assert text_width("iii", 10) < text_width("MMM", 10)
+
+
+async def test_export_is_admin_only(hass: HomeAssistant, planner, hass_read_only_user) -> None:
+    from homeassistant.core import Context
+    from homeassistant.exceptions import Unauthorized
+
+    with pytest.raises(Unauthorized):
+        await hass.services.async_call(
+            DOMAIN,
+            "export_month",
+            {"config_entry_id": planner.entry_id},
+            blocking=True,
+            return_response=True,
+            context=Context(user_id=hass_read_only_user.id),
+        )

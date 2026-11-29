@@ -2,7 +2,7 @@
  * Shift Planner card — pick a shift model, tap the days.
  * Served by the shift_planner integration, no build step, no dependency.
  */
-const CARD_VERSION = "0.7.0";
+const CARD_VERSION = "0.7.1";
 
 const I18N = {
   fr: {

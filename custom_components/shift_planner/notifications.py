@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from datetime import datetime, timedelta
-import logging
 from typing import Any
 
 from homeassistant.core import HomeAssistant, callback
@@ -28,8 +27,6 @@ from .const import (
 )
 from .model import parse_time
 from .reminders import Reminder, leave_reminder, parse_offsets, tomorrow_reminder
-
-_LOGGER = logging.getLogger(__name__)
 
 ALERT_TEXTS = {
     "fr": {
