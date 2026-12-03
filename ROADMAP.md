@@ -25,6 +25,17 @@ Pistes à venir, **sans objectif de version** : l'ordre indique la priorité du 
 - [ ] Cycles prêts à l'emploi (2-2-3, 4 on / 4 off, 8 jours / 6 jours, 5x8…) proposés dans le mode Cycle.
 - [ ] Autres langues que FR/EN.
 
+## Compteur de RTT (et autres congés)
+- [ ] Compteur de RTT par planning : acquis, pris, planifiés (posés à venir), restants à date et en fin de période.
+- [ ] Acquisition réglable : quantité par période (ex. +1 par mois, +0,5 par quinzaine) ou forfait annuel, date d'acquisition (début ou fin de période), plafond éventuel.
+- [ ] Période de décompte au choix : année civile (1er janvier – 31 décembre), période de référence des congés payés (1er juin – 31 mai), ou date de départ personnalisée (contrat, mission) ; à la fin de la période : report du solde ou remise à zéro.
+- [ ] Solde de départ (reprise d'un compteur existant) et ajustements manuels datés.
+- [ ] **Demi-RTT** en acquisition comme en décompte (pas de 0,5) : modèle « ½ RTT » qui décompte 0,5 ; à relier aux demi-journées (deux modèles le même jour, voir « Saisie »).
+- [ ] Modèle « RTT » présent par défaut (journée entière, type Congé), relié au compteur ; proposé aussi aux installations existantes qui ne l'ont pas.
+- [ ] Capteurs : RTT restants (à date), RTT restants en fin de période, RTT planifiés ; section dans le relevé PDF/CSV.
+- [ ] Rappel facultatif quand des RTT risquent d'être perdus en fin de période.
+- [ ] Même mécanisme ouvert aux autres compteurs (CA, récupération), plus tard.
+
 ## Suivi
 - [ ] Plage de nuit configurable (21 h – 6 h par défaut ; certaines conventions : 22 h – 7 h).
 - [ ] Base hebdomadaire configurable (35 h par défaut ; temps partiel, forfaits).
