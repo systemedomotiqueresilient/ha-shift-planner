@@ -28,6 +28,14 @@ Pistes à venir, **sans objectif de version** : l'ordre indique la priorité du 
 - [ ] Cycles prêts à l'emploi (2-2-3, 4 on / 4 off, 8 jours / 6 jours, 5x8…) proposés dans le mode Cycle.
 - [ ] Autres langues que FR/EN.
 
+## Lieu de travail et trajet
+- [ ] Lieu de travail facultatif, par planning et, si besoin, par modèle (missions d'intérim qui changent de site), au choix de l'utilisateur :
+  - **en durée** : temps de trajet aller et retour saisi à la main (ex. 25 min) ;
+  - **par l'adresse** : une zone de Home Assistant pour le lieu de travail, et le temps de trajet lu dans un capteur existant choisi par l'utilisateur (Waze Travel Time, Google Travel Time, HERE…). Shift Ledger n'appelle lui-même aucun service en ligne (local-first) ; sans capteur, repli sur la durée saisie.
+- [ ] Capteur « Absent du logement (planning) » : du début du poste moins le trajet aller jusqu'à la fin du poste plus le trajet retour (pause fixe : absent si la pause est plus courte qu'un aller-retour). Les fenêtres d'absence (vue commune, tâches d'absence) l'utilisent à la place des seules heures de poste.
+- [ ] Capteurs « Heure de départ » et « Retour prévu à la maison » ; rappel de la veille avec l'heure de départ (« Demain : Nuit 21:30, départ 21:05 »).
+- [ ] Avec une zone : la présence réelle (entité person dans la zone du travail) confirme ou corrige l'estimation.
+
 ## Compteur de RTT (et autres congés)
 - [ ] Compteur de RTT par planning : acquis, pris, planifiés (posés à venir), restants à date et en fin de période.
 - [ ] Acquisition réglable : quantité par période (ex. +1 par mois, +0,5 par quinzaine) ou forfait annuel, date d'acquisition (début ou fin de période), plafond éventuel.
