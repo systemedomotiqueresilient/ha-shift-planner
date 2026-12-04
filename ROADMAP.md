@@ -17,6 +17,8 @@ Pistes à venir, **sans objectif de version** : l'ordre indique la priorité du 
 - [ ] Capteurs de synthèse : personnes au travail maintenant (nombre + liste), tous les occupants au travail, la même chose pour demain ; pour un service : qui est de poste, qui est en congé cette semaine.
 - [ ] Blueprints livrés avec l'intégration (ex. chauffage selon les présences au travail, annonce des horaires du lendemain).
 - [ ] Rappels sur la vue commune (ex. « demain, personne à la maison avant 18 h »).
+- [ ] **Fenêtres d'absence pour les tâches lourdes** : capteurs « Logement vide d'après le planning » (on/off) et « Prochaine fenêtre d'absence » (début, fin, durée), déclencheur/événement au début d'une fenêtre d'une durée minimale réglable, avec contrôle de la présence réelle (entités person) en garde-fou (jour de maladie non saisi, visite…).
+- [ ] Blueprint « Lancer une tâche pendant une absence » : par exemple `backup.create_automatic` (sauvegarde et envoi vers le cloud) quand tout le monde est au travail, plutôt qu'à l'heure « optimale » de HA, qui ignore l'occupation et peut saturer la connexion pendant qu'un occupant regarde la TV par internet. Fonctionne aussi pour un seul occupant (son propre planning).
 - [ ] Carte « vue d'équipe » : une ligne par personne.
 - [ ] Documentation : la vue commune réunit les horaires de plusieurs personnes (collègues pour un service) ; tout reste local.
 
