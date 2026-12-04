@@ -35,6 +35,7 @@ Pistes à venir, **sans objectif de version** : l'ordre indique la priorité du 
 - [ ] Capteur « Absent du logement (planning) » : du début du poste moins le trajet aller jusqu'à la fin du poste plus le trajet retour (pause fixe : absent si la pause est plus courte qu'un aller-retour). Les fenêtres d'absence (vue commune, tâches d'absence) l'utilisent à la place des seules heures de poste.
 - [ ] Capteurs « Heure de départ » et « Retour prévu à la maison » ; rappel de la veille avec l'heure de départ (« Demain : Nuit 21:30, départ 21:05 »).
 - [ ] Avec une zone : la présence réelle (entité person dans la zone du travail) confirme ou corrige l'estimation.
+- [ ] **Fiabilité différente à l'aller et au retour** : le départ avant le poste est une donnée sûre (la personne doit être au travail à l'heure) ; le retour après le poste n'est qu'une **estimation au plus tôt** (courses, détour, rendez-vous). Après la fin du poste, ne jamais conclure « rentré » ou « présent » d'après le planning : « Retour prévu » vaut « pas avant », la personne reste considérée absente jusqu'à ce que la présence réelle (entité person) la voie revenir, et les automatisations de retour (chauffage, éclairage) se déclenchent sur la présence réelle, le planning servant seulement à anticiper (préchauffage).
 
 ## Compteur de RTT (et autres congés)
 - [ ] Compteur de RTT par planning : acquis, pris, planifiés (posés à venir), restants à date et en fin de période.
