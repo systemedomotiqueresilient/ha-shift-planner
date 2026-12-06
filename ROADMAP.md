@@ -28,6 +28,15 @@ Pistes à venir, **sans objectif de version** : l'ordre indique la priorité du 
 - [ ] Cycles prêts à l'emploi (2-2-3, 4 on / 4 off, 8 jours / 6 jours, 5x8…) proposés dans le mode Cycle.
 - [ ] Autres langues que FR/EN.
 
+## Calendrier cible distant (NAS, CalDAV)
+Constat du 2026-12-06 (code de HA 2026.2.3) : Shift Ledger a besoin d'un calendrier qui sait **créer ET supprimer** des événements (remplacer ou effacer un jour). Dans HA, seuls Calendrier local, Google Agenda (cloud) et Rachio le font. **CalDAV ne sait que créer** : un calendrier Synology Calendar, Nextcloud ou Radicale relié par CalDAV n'est donc pas encore utilisable comme cible. L'intégration **Synology DSM** n'a pas de calendrier (capteurs, caméras, sauvegarde, mises à jour… seulement) : elle ne peut pas l'exposer d'elle-même.
+- [ ] Suivre la demande « suppression et modification d'événements » pour le calendrier de HA et CalDAV (discussions home-assistant/discussions #3773). Piste à décider par Mathieu : proposer nous-mêmes la suppression d'événements dans l'intégration CalDAV du cœur (amélioration d'une intégration existante, voie native). Pas de client CalDAV maison dans Shift Ledger (dépendance Python en plus, doublon du cœur, règle « pas de bricolage »).
+- [ ] Dès qu'une intégration CalDAV de HA sait supprimer : accepter le calendrier distant comme cible, sans autre changement (le test « créer + supprimer » de la configuration le détectera seul).
+- [ ] Guide de mise en œuvre « Héberger le planning sur le NAS » (Synology Calendar d'abord) : installer le paquet Calendar sur le NAS, créer un calendrier dédié, relever son adresse CalDAV, l'ajouter dans HA avec l'intégration CalDAV (compte dédié, HTTPS), puis le choisir comme calendrier cible. Adresses exactes et écrans à vérifier sur un vrai NAS.
+- [ ] Si l'intégration Synology DSM est installée, le proposer à la création du planning (simple information avec lien vers le guide, rien d'automatique).
+- [ ] Calendrier distant injoignable (NAS éteint, réseau) : lecture en INFO avec UpdateFailedUnreachable (pas de faux rapport Bug Beacon), écritures refusées proprement avec alerte admin, capteurs gardant la dernière valeur connue.
+- [ ] En attendant : le planning reste dans Calendrier local, et le NAS peut déjà en garder une copie par les sauvegardes de HA (stockage réseau). Piste à étudier : export ICS du planning vers un dossier du NAS (même mécanisme que le relevé), pour l'afficher dans Synology Calendar en lecture.
+
 ## Lieu de travail et trajet
 - [ ] Lieu de travail facultatif, par planning et, si besoin, par modèle (missions d'intérim qui changent de site), au choix de l'utilisateur :
   - **en durée** : temps de trajet aller et retour saisi à la main (ex. 25 min) ;
