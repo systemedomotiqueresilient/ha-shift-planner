@@ -28,6 +28,14 @@ Pistes à venir, **sans objectif de version** : l'ordre indique la priorité du 
 - [ ] Cycles prêts à l'emploi (2-2-3, 4 on / 4 off, 8 jours / 6 jours, 5x8…) proposés dans le mode Cycle.
 - [ ] Autres langues que FR/EN.
 
+## Télétravail : travailler sans quitter le logement
+Constat du 2026-12-08 : rien n'est prévu aujourd'hui. Un modèle de travail est compté comme travail (heures, relevé, « Au travail » allumé), mais les fonctions prévues (fenêtres d'absence, trajet, tâches d'absence) supposent qu'un poste éloigne la personne du logement.
+- [ ] **Lieu du poste** sur chaque modèle de travail : « sur site » (par défaut) ou « télétravail (domicile) ». Exemple : un modèle « Télétravail 09:00 – 17:00 ».
+- [ ] Le télétravail reste du **temps de travail** : heures effectives, relevé PDF/CSV (avec un total « dont télétravail »), capteur « Au travail » allumé, type de journée `work`, rappels de la veille.
+- [ ] Mais la personne est **présente au domicile** : capteur « Absent du logement (planning) » éteint, aucun trajet, jamais de fenêtre d'absence ni de tâche d'absence (sauvegarde, etc.) sur ces heures. Les tâches lourdes qui saturent la connexion sont même à éviter pendant le télétravail (visioconférences).
+- [ ] Nouvel attribut ou capteur « Lieu de travail aujourd'hui » (`site` / `home`), pour les automatisations (chauffage du bureau, ne pas déranger pendant les heures de télétravail, éclairage).
+- [ ] Journée mixte (télétravail le matin, site l'après-midi) : à relier aux demi-journées (deux modèles le même jour).
+
 ## Calendrier cible distant (NAS, CalDAV)
 Constat du 2026-12-06 (code de HA 2026.2.3) : Shift Ledger a besoin d'un calendrier qui sait **créer ET supprimer** des événements (remplacer ou effacer un jour). Dans HA, seuls Calendrier local, Google Agenda (cloud) et Rachio le font. **CalDAV ne sait que créer** : un calendrier Synology Calendar, Nextcloud ou Radicale relié par CalDAV n'est donc pas encore utilisable comme cible. L'intégration **Synology DSM** n'a pas de calendrier (capteurs, caméras, sauvegarde, mises à jour… seulement) : elle ne peut pas l'exposer d'elle-même.
 - [ ] Suivre la demande « suppression et modification d'événements » pour le calendrier de HA et CalDAV (discussions home-assistant/discussions #3773). Piste à décider par Mathieu : proposer nous-mêmes la suppression d'événements dans l'intégration CalDAV du cœur (amélioration d'une intégration existante, voie native). Pas de client CalDAV maison dans Shift Ledger (dépendance Python en plus, doublon du cœur, règle « pas de bricolage »).
