@@ -75,6 +75,7 @@ Constat du 2026-12-06 (code de HA 2026.2.3) : Shift Ledger a besoin d'un calendr
 - [ ] Rafraîchissement sur changement d'état du calendrier cible plutôt que toutes les minutes.
 
 ## Fiabilité
+- [ ] Action de notification de test (consigne du référent, essais sur Apple Watch) : envoie un rappel d'exemple même si aucun rappel n'est dû aujourd'hui.
 - [ ] Essais en conditions réelles de la carte (app compagnon iPhone, navigateur bureau).
 - [ ] Vérification des changements d'heure (mars / octobre) sur un poste de nuit.
 
