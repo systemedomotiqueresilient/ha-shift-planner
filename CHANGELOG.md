@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.2 — 2026-12-13
+
+Dernière version de Shift Planner : la suite s'appelle **Shift Ledger**
+(`systemedomotiqueresilient/ha-shift-ledger`, domaine `shift_ledger`).
+
+### Ajouté / Added
+- Réparation « Shift Planner devient Shift Ledger » : explique le changement de nom et la reprise
+  du planning dans Shift Ledger (calendrier, modèles, réglages et jours déjà remplis conservés).
+- README : bandeau de renvoi vers Shift Ledger.
+
 ## 0.7.1 — 2026-11-29
 
 ### Modifié / Changed

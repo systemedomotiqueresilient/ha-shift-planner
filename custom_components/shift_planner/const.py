@@ -6,7 +6,9 @@ import re
 from typing import Final
 
 DOMAIN: Final = "shift_planner"
-VERSION: Final = "0.7.1"
+VERSION: Final = "0.7.2"
+# Shift Planner continues as Shift Ledger (domain shift_ledger) from 0.8.0.
+SHIFT_LEDGER_URL: Final = "https://github.com/systemedomotiqueresilient/ha-shift-ledger"
 
 CONF_CALENDAR: Final = "calendar_entity"
 CONF_PERSON: Final = "person_entity"

@@ -8,10 +8,10 @@ from pathlib import Path
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers import config_validation as cv, issue_registry as ir
 from homeassistant.helpers.typing import ConfigType
 
-from .const import CARD_URL, DOMAIN, VERSION
+from .const import CARD_URL, DOMAIN, SHIFT_LEDGER_URL, VERSION
 from .coordinator import ShiftPlannerCoordinator
 from .notifications import NotificationManager
 from .services import async_register_services
@@ -27,6 +27,7 @@ type ShiftPlannerConfigEntry = ConfigEntry[ShiftPlannerCoordinator]
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     """Set up services, websocket commands and the card (once)."""
+    _async_announce_rename(hass)
     async_register_services(hass)
     async_register_websocket(hass)
     await _async_register_card(hass)
@@ -35,6 +36,21 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 
         hass.http.register_view(ShiftPlannerExportView())
     return True
+
+
+def _async_announce_rename(hass: HomeAssistant) -> None:
+    """Tell the user that Shift Planner continues as Shift Ledger."""
+    ir.async_create_issue(
+        hass,
+        DOMAIN,
+        "renamed_shift_ledger",
+        is_fixable=False,
+        is_persistent=False,
+        severity=ir.IssueSeverity.WARNING,
+        translation_key="renamed_shift_ledger",
+        learn_more_url=SHIFT_LEDGER_URL,
+        translation_placeholders={"url": SHIFT_LEDGER_URL},
+    )
 
 
 async def _async_register_card(hass: HomeAssistant) -> None:

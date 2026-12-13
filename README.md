@@ -1,5 +1,16 @@
 # Shift Planner
 
+> [!IMPORTANT]
+> **Shift Planner devient [Shift Ledger](https://github.com/systemedomotiqueresilient/ha-shift-ledger).**
+> Le nom `shift_planner` étant déjà utilisé par d'autres intégrations, la suite se fait sous le nom
+> Shift Ledger, qui reprend votre planning (calendrier, modèles, réglages, jours déjà remplis).
+> Cette version 0.7.2 est la dernière de Shift Planner.
+>
+> **Shift Planner is now [Shift Ledger](https://github.com/systemedomotiqueresilient/ha-shift-ledger).**
+> Shift Ledger takes over your planning (calendar, templates, settings, days already filled).
+> 0.7.2 is the last Shift Planner release.
+
+
 *Planning de travail dans Home Assistant : des modèles d'horaires, un toucher par jour.*
 *Work roster in Home Assistant: shift templates, one tap per day.*
 

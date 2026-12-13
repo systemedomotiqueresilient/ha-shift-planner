@@ -307,3 +307,13 @@ async def test_cycle_aligned_on_monday(hass: HomeAssistant, planner, hass_ws_cli
     events = await _events(hass, "2026-12-16 00:00:00", "2026-12-21 00:00:00")
     # Wed 16 + Thu 17 day shifts (2 segments each), Fri 18 night
     assert [e["summary"] for e in events] == ["Journée"] * 4 + ["Nuit"]
+
+
+async def test_rename_announced(hass: HomeAssistant, planner) -> None:
+    """A repair tells the user that Shift Planner continues as Shift Ledger."""
+    from homeassistant.helpers import issue_registry as ir
+
+    issue = ir.async_get(hass).async_get_issue(DOMAIN, "renamed_shift_ledger")
+    assert issue is not None
+    assert issue.learn_more_url.endswith("/ha-shift-ledger")
+    assert not issue.is_fixable

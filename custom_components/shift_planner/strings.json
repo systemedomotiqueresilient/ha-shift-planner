@@ -346,5 +346,11 @@
         }
       }
     }
+  },
+  "issues": {
+    "renamed_shift_ledger": {
+      "title": "Shift Planner is now Shift Ledger",
+      "description": "Shift Planner continues under a new name, Shift Ledger, so that it can enter the official catalog (the name shift_planner was already used by other integrations). This version receives no further updates.\n\nTo switch: install Shift Ledger ({url}), add it and choose **Take over a Shift Planner planning**. Your calendar, templates, settings and the days already filled are kept. Then replace the card (`custom:shift-ledger-card`), entities, actions and events in your dashboards and automations, and remove Shift Planner."
+    }
   }
 }
